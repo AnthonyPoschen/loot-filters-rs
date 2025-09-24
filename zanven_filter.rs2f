@@ -1,0 +1,423 @@
+meta { name = "Zanven Custom"; description = "Minimal filtering, ironman friendly. Notify on drops"; }
+
+/* https://github.com/riktenx/loot-filters/blob/userguide/filter-lang.md */
+
+/* https://abextm.github.io/cache2/#/viewer/sprite */
+/*@ define:input:default_styling
+type: style
+label: Default Style
+exampleItem: Santa hat
+exampleItemId: 1050
+*/
+#define VAR_STYLE_HIDE menuSort = -10; hideOverlay=true;
+#define VAR_STYLE_GLOBAL_DEFAULT textColor = "#B3B3B3";textAccentColor = "#363636";showDespawn = true;fontType = 1;textAccent = 1;menuSort = -1;
+#define VAR_STYLE_NORMAL textColor = "#FFFFFF";textAccentColor = "#000000";showDespawn = true;fontType = 1;menuSort = 1;
+#define VAR_STYLE_EMPHASISE textColor = "#FFFFFF";textAccentColor = "#000000";showDespawn = true;fontType = 2;menuSort = 2;
+apply (true) {
+    VAR_STYLE_GLOBAL_DEFAULT 
+}
+
+/* 0 == world, 1 == self, 2 == other, 3 == group iron */
+rule ( ownership:2 ) {
+  VAR_STYLE_HIDE
+}
+
+
+/*@ define:module:item_tiers
+---
+name: Item tiers
+subtitle: Pick out the good stuff
+description: |
+  This highlights items based on their values. By default tiers are 20k, 100k, 1m, and 10m, with loot beams appearing starting at 1m.
+*/
+
+
+
+/*@ define:input:item_tiers
+type: number
+label: Put items above this value in tier 1
+group: Tier 1
+*/
+#define VAR_VALUES_TIER_1_VALUE 20000
+
+/*@ define:input:item_tiers
+type: stringlist
+label: Manually add items to tier 1
+group: Tier 1
+*/
+#define VAR_VALUES_TIER_1_SHOW ["Vorkath's head","Giantsoul amulet","Desiccated page","Pendant of ates","Long bone","Scurrius' spine"]
+
+/*@ define:input:item_tiers
+type: style
+label: Tier 1 custom style
+group: Tier 1
+exampleItem: Helm of neitiznot
+exampleItemId: 10828
+*/
+#define VAR_VALUES_TIER_1_CUSTOMSTYLE textColor = "#FF66B2FF";textAccentColor = "#FF000000";menuTextColor = "#FF66B2FF";menuSort = 10;
+
+apply ((value:>=VAR_VALUES_TIER_1_VALUE && value:<VAR_VALUES_TIER_2_VALUE) || name:VAR_VALUES_TIER_1_SHOW) {
+    VAR_VALUES_TIER_1_CUSTOMSTYLE 
+}
+
+
+
+/*@ define:input:item_tiers
+type: number
+label: Put items above this value in tier 2
+group: Tier 2
+*/
+#define VAR_VALUES_TIER_2_VALUE 100000
+
+/*@ define:input:item_tiers
+type: stringlist
+label: Manually add items to tier 2
+group: Tier 2
+*/
+#define VAR_VALUES_TIER_2_SHOW ["Dossier","Ice quartz","Frozen tablet","Blood quartz","Strangled tablet","Shadow quartz","Sirenic tablet","Smoke quartz","Scarred tablet","Dark claw","Frozen cache","Ancient icon","Curved bone","Kq head"]
+
+/*@ define:input:item_tiers
+type: style
+label: Tier 2 custom style
+group: Tier 2
+exampleItem: Infinity boots
+exampleItemId: 6920
+*/
+#define VAR_VALUES_TIER_2_CUSTOMSTYLE textColor = "#FF99FF99";textAccentColor = "#FF000000";menuTextColor = "#FF99FF99";menuSort = 20;
+
+apply ((value:>=VAR_VALUES_TIER_2_VALUE && value:<VAR_VALUES_TIER_3_VALUE) || name:VAR_VALUES_TIER_2_SHOW) {
+    VAR_VALUES_TIER_2_CUSTOMSTYLE 
+}
+
+
+
+/*@ define:input:item_tiers
+type: number
+label: Put items above this value in tier 3
+group: Tier 3
+*/
+#define VAR_VALUES_TIER_3_VALUE 1000000
+
+/*@ define:input:item_tiers
+type: stringlist
+label: Manually add items to tier 3
+group: Tier 3
+*/
+#define VAR_VALUES_TIER_3_SHOW ["Forgotten lockbox","Noxious pommel","Noxious point","Noxious blade","Hydra's eye","Hydra's fang","Hydra's heart","Unsired","Bludgeon claw","Bludgeon spine","Bludgeon axon","Dark totem","Slepey tablet","Parasitic egg","Mystic vigour prayer scroll","Deadeye prayer scroll","Kq head (tattered)"]
+/*@ define:input:item_tiers
+type: style
+label: Tier 3 custom style
+group: Tier 3
+exampleItem: Abyssal whip
+exampleItemId: 4151
+*/
+#define VAR_VALUES_TIER_3_CUSTOMSTYLE textColor = "#FFFF9600";backgroundColor = "#50FFFFFF";borderColor = "#FFFF9600";textAccentColor = "#FF000000";lootbeamColor = "#FFFF9600";menuTextColor = "#FFFF9600";showLootbeam = true;notify = true;sound = 6765; fontType = 2;menuSort = 30;
+
+apply ((value:>=VAR_VALUES_TIER_3_VALUE && value:<VAR_VALUES_TIER_4_VALUE) || name:VAR_VALUES_TIER_3_SHOW) {
+    VAR_VALUES_TIER_3_CUSTOMSTYLE 
+}
+
+
+
+/*@ define:input:item_tiers
+type: number
+label: Put items above this value in tier 4
+group: Tier 4
+*/
+#define VAR_VALUES_TIER_4_VALUE 10000000
+
+/*@ define:input:item_tiers
+type: stringlist
+label: Manually add items to tier 4
+group: Tier 4
+*/
+#define VAR_VALUES_TIER_4_SHOW ["Venator vestige","Leviathan's lure","Bellator vestige","Siren's staff","Ultor vestige","Executioner's axe head","Magus vestige","Eye of the duke","Araxyte fang","Tanzanite mutagen","Magma mutagen","Earth Warrior champion scroll","Ghoul champion scroll","Giant champion scroll","Goblin champion scroll","Hobgoblin champion scroll","Imp champion scroll","Jogre champion scroll","Lesser Demon champion scroll","Skeleton champion scroll","Zombie champion scroll","Mokhaiotl cloth","Eye of ayak","Avernic treads"]
+
+/*@ define:input:item_tiers
+type: style
+label: Tier 4 custom style
+group: Tier 4
+exampleItem: Twisted bow
+exampleItemId: 20997
+*/
+#define VAR_VALUES_TIER_4_CUSTOMSTYLE textColor = "#fff85ded";backgroundColor = "#78f6f3f3";borderColor = "#fff85ded";lootbeamColor = "#fff85ded";menuTextColor = "#fff85ded";showLootbeam = true;showDespawn = true;notify = true;sound = 6765; fontType = 3;menuSort = 40;
+
+apply (value:>=VAR_VALUES_TIER_4_VALUE || name:VAR_VALUES_TIER_4_SHOW) {
+    VAR_VALUES_TIER_4_CUSTOMSTYLE 
+}
+
+rule ( value:>=VAR_VALUES_TIER_1_VALUE) {}
+
+
+/*@ define:module:uniques
+---
+name: Uniques
+subtitle: Uniques are special! (even if they're not worth a lot)
+description: |
+  Add custom styling to unique items. By default this gives uniques on this list a loot beam and bold text. This can layer with other styling such as item tiers.
+*/
+
+/*@ define:input:uniques
+type: style
+label: Uniques custom style
+exampleItem: Tanzanite fang
+exampleItemId: 12922
+*/
+#define VAR_UNIQUES_CUSTOMSTYLE fontType = 3;showLootbeam = true;sound = 6765;
+
+
+
+/*@ define:input:uniques
+type: stringlist
+label: Uniques
+group: Uniques List
+*/
+#define VAR_UNIQUES_LIST ["Jar of dirt","Jar of swamp","Jar of sand","Jar of souls","Jar of miasma","Jar of darkness","Jar of stone","Jar of decay","Jar of chemicals","Jar of eyes","Jar of dreams","Jar of spirits","Jar of smoke","Jar of venom","Black tourmaline core","Granite gloves","Granite ring","Granite hammer","Abyssal head","Bludgeon spine","Bludgeon claw","Bludgeon axon","Abyssal dagger","Abyssal whip","Kraken tentacle","Trident of the seas","Eternal crystal","Pegasian crystal","Primordial crystal","Smouldering stone","Araxyte fang","Noxious point","Noxious blade","Noxious pommel","Araxyte head","Occult necklace","Smoke battlestaff","Dragon chainbody","Hydra's claw","Hydra tail","Hydra leather","Hydra's fang","Hydra's eye","Hydra's heart","Alchemical hydra heads","Ahrim's hood","Ahrim's robetop","Ahrim's robeskirt","Ahrim's staff","Karil's coif","Karil's leathertop","Karil's leatherskirt","Karil's crossbow","Dharok's helm","Dharok's platebody","Dharok's platelegs","Dharok's greataxe","Guthan's helm","Guthan's platebody","Guthan's chainskirt","Guthan's warspear","Torag's helm","Torag's platebody","Torag's platelegs","Torag's hammers","Verac's helm","Verac's brassard","Verac's plateskirt","Verac's flail","Archers ring","Berserker ring","Warrior ring","Seers ring","Dragon axe","Seercull","Mud battlestaff","Sarachnis cudgel","Blood moon helm","Blood moon chestplate","Blood moon tassets","Dual macuahuitl","Blue moon helm","Blue moon chestplate","Blue moon tassets","Blue moon spear","Eclipse moon helm","Eclipse moon chestplate","Eclipse moon tassets","Eclipse atlatl","Godsword shard 1","Godsword shard 2","Godsword shard 3","Armadyl helmet","Armadyl chestplate","Armadyl chainskirt","Armadyl hilt","Armadyl crossbow","Saradomin hilt","Saradomin sword","Saradomin's light","Bandos chestplate","Bandos tassets","Bandos boots","Bandos hilt","Staff of the dead","Zamorakian spear","Steam battlestaff","Zamorak hilt","Ancient hilt","Nihil horn","Zaryte vambraces","Torva full helm (damaged)","Torva platebody (damaged)","Torva platelegs (damaged)","Elder chaos top","Elder chaos robe","Elder chaos hood","Odium shard 1","Malediction shard 1","Odium shard 2","Malediction shard 2","Fedora","Odium shard 3","Malediction shard 3","Kbd heads","Draconic visage","Amulet of avarice","Craw's bow (u)","Thammaron's sceptre (u)","Viggora's chainmace (u)","Ancient crystal","Ring of the gods","Skull of vet'ion","Voidwaker blade","Treasonous ring","Fangs of venenatis","Voidwaker gem","Tyrannical ring","Claws of callisto","Voidwaker hilt","Elysian sigil","Spectral sigil","Arcane sigil","Holy elixir","Spirit shield","Kq head","Dragon chainbody","Dragon hunter wand","Hueycoatl hide","Tome of earth (empty)","Glacial temotli","Fire element staff crown","Ice element staff crown","Tanzanite mutagen","Magma mutagen","Magic fang","Serpentine visage","Tanzanite fang","Uncut onyx","Draconic visage","Skeletal visage","Dragonbone necklace","Venator shard","Inquisitor's mace","Inquisitor's great helm","Inquisitor's hauberk","Inquisitor's plateskirt","Nightmare staff","Volatile orb","Harmonised orb","Eldritch orb","Parasitic egg","Virtus mask","Virtus robe top","Virtus robe bottom","Magus vestige","Eye of the duke","Ice quartz","Venator vestige","Leviathan's lure","Smoke quartz","Bellator vestige","Siren's staff","Shadow quartz","Ultor vestige","Executioner's axe head","Blood quartz","Hill giant club","Bryophyta's essence","Ring of 3rd age","Bottomless compost bucket","Dark claw","Dark totem","Crystal armour seed","Crystal weapon seed","Enhanced crystal weapon seed","Sunfire fanatic cuirass","Sunfire fanatic chausses","Sunfire fanatic helm","Echo crystal","Tonalztics of ralos (uncharged)","Big harpoonfish","Tome of water (empty)","Tackle box","Fish barrel","Dragon harpoon","Tome of fire (empty)","Crystal tool seed","Zalcano shard","Dexterous prayer scroll","Arcane prayer scroll","Twisted buckler","Dragon hunter crossbow","Dinh's bulwark","Ancestral hat","Ancestral robe top","Ancestral robe bottom","Dragon claws","Elder maul","Kodai insignia","Twisted bow","Twisted ancestral colour kit","Metamorphic dust","Avernic defender hilt","Ghrazi rapier","Sanguinesti staff (uncharged)","Justiciar faceguard","Justiciar chestguard","Justiciar legguards","Scythe of vitur (uncharged)","Holy ornament kit","Sanguine ornament kit","Sanguine dust","Masori mask","Masori body","Masori chaps","Lightbearer","Osmumten's fang","Elidinis' ward","Tumeken's shadow","Breach of the scarab","Eye of the corruptor","Jewel of the sun","Zenyte shard","Light frame","Heavy frame","Ballista limbs","Monkey tail","Ballista spring","Tormented synapse","Burning claw","Dragon warhammer","Big swordfish","Big shark","Big bass","Dragonstone full helm","Dragonstone platebody","Dragonstone platelegs","Dragonstone gauntlets","Dragonstone boots","Evil chicken head","Evil chicken wings","Evil chicken legs","Evil chicken feet","Mask of ranul","Elven signet","Dragon metal slice","Dragon metal lump","Obsidian cape","Toktz-ket-xil","Tzhaar-ket-om","Toktz-xil-ak","Toktz-xil-ek","Toktz-mej-tal","Toktz-xil-ul","Obsidian helmet","Obsidian platebody","Obsidian platelegs","Imbued heart","Eternal gem","Dust battlestaff","Mist battlestaff","Broken dragon hasta","Mystic hat (dusk)","Mystic robe top (dusk)","Mystic robe bottom (dusk)","Mystic gloves (dusk)","Mystic boots (dusk)","Basilisk jaw","Dagon'hai hat","Dagon'hai robe top","Dagon'hai robe bottom","Dark bow","Uncharged trident","Dragon sword","Drake's tooth","Drake's claw","Crawling hand","Cockatrice head","Basilisk head","Kurask head","Soulflame horn","Oathplate helm","Oathplate chest","Oathplate legs","Bronze defender","Iron defender","Steel defender","Black defender","Mithril defender","Adamant defender","Rune defender","Dragon defender","Earth Warrior champion scroll","Ghoul champion scroll","Giant champion scroll","Goblin champion scroll","Hobgoblin champion scroll","Imp champion scroll","Jogre champion scroll","Lesser Demon champion scroll","Skeleton champion scroll","Zombie champion scroll","Mokhaiotl cloth","Eye of ayak","Avernic treads","Earthbound tecpatl","Antler guard"]
+
+apply (name:VAR_UNIQUES_LIST) {
+    VAR_UNIQUES_CUSTOMSTYLE 
+}
+
+
+
+/*@ define:input:uniques
+type: boolean
+label: Disable loot filters sounds for uniques for bosses that already have a unique sound
+group: Power User
+*/
+#define VAR_DISABLE_UNIQUES_SOUND true
+/*
+apply (   VAR_DISABLE_UNIQUES_SOUND   && name:VAR_UNIQUES_LIST   && (
+    area:CONST_MUSPAH_AREA     || area:CONST_THE_WHISPERER_AREA     || area:CONST_VARDORVIS_AREA     || area:CONST_DUKE_SUCELLUS_AREA     || area:CONST_THE_LEVIATHAN_AREA     || area:CONST_YAMA_AREA     || area:CONST_NEX_AREA     || area:CONST_AMOXLIATL_AREA     || area:CONST_HUEYCOATL_AREA   ) ) {
+    sound = 2411; // sound name: silence
+}
+*/
+/*@ define:input:uniques
+type: boolean
+label: Dont let uniques get filtered out or restyled in future modules
+group: Power User
+*/
+#define VAR_UNIQUES_TERMINATE true
+
+rule (VAR_UNIQUES_TERMINATE && name:VAR_UNIQUES_LIST) {}
+
+/* ---------------------------------------------------------------------------------------------------------------------------- */
+/* Globals */
+
+/* untradable drops */
+#define VAR_UNTRADABLE_IGNORE_LIST ["Crushed gem","Raw beef","Raw chicken","Monkey corpse"]
+apply ( ownership:1 && tradeable: false && (area: CONST_AREA_GIELINOR || area: CONST_AREA_SLAYER_KOUREND_CATACOMBS ) && !name:VAR_UNTRADABLE_IGNORE_LIST) {
+  VAR_STYLE_NORMAL
+  sound = 4218;
+}
+/* clues */
+apply ( name:["Scroll box (hard)","Scroll box (medium)","Scroll box (elite)", "Scroll box (master)"]) {
+  VAR_STYLE_NORMAL
+  sound = 4218;
+}
+
+/* HA stuff */
+#define VAR_HA_VALUE 2000
+apply ( havalue:>=VAR_HA_VALUE) {
+  showValue = true;
+}
+
+apply ( havalue:>=VAR_HA_VALUE) {
+  VAR_STYLE_NORMAL
+}
+
+/* Show more emphasis for these things */
+apply (name:["Grimy*","*seed","Soul Rune","Blood Rune","Wrath Rune","Dragon bones","Bird nest","Broken antler","Alchemist's signet"]) {
+  VAR_STYLE_NORMAL
+}
+
+/* START Gauntlet */
+
+apply (area: CONST_AREA_GAUNTLET && name:["Raw paddlefish","Paddlefish"]) {
+  VAR_STYLE_NORMAL
+  menuSort=5;
+}
+apply (area: CONST_AREA_GAUNTLET && name:["Crystal shards","Corrupted shards"]) {
+  VAR_STYLE_NORMAL
+  menuSort=4;
+}
+apply (area: CONST_AREA_GAUNTLET && name:["Weapon frame"]) {
+  VAR_STYLE_NORMAL
+}
+
+apply (area: CONST_AREA_GAUNTLET && name: ["crystal spike","corrupted spike"]) {
+  VAR_STYLE_EMPHASISE
+  menuSort=6;
+  icon = Sprite(3188,0); /* small strength skill icon */
+}
+
+apply (area: CONST_AREA_GAUNTLET && name: ["crystal orb", "corrupted orb"]) {
+  VAR_STYLE_EMPHASISE
+  menuSort=6;
+  icon = Sprite(3192,0); /* small mage skill icon */
+}
+
+apply (area: CONST_AREA_GAUNTLET && name: ["crystal bowstring", "corrupted bowstring"]) {
+  VAR_STYLE_EMPHASISE
+  menuSort=6;
+  icon = Sprite(3190,0); /* small range skill icon */
+}
+
+/* END Gauntlet */
+
+/* START TDS */
+apply (name: "smouldering pile of flesh") {
+  textColor = "#FFFFFF";textAccentColor = "#000000";showDespawn = true;fontType = 2;
+  icon = Sprite(3288,0); /* small heart icon */
+}
+
+apply (name: "Smouldering gland") {
+  textColor = "#FFFFFF";textAccentColor = "#000000";showDespawn = true;fontType = 2;
+  icon = Sprite(3191,0); /* small prayer icon */
+}
+
+apply (name: "Smouldering heart") {
+  textColor = "#FFFFFF";textAccentColor = "#000000";showDespawn = true;fontType = 2;
+  icon = Sprite(3188,0); /* small Strength icon */
+}
+/* END TDS */
+
+/* START COX */
+
+/* High */
+apply (area: CONST_AREA_COX && name: ["*bat","Overload","Prayer enhance","Endarkened juice","Stinkhorn mushroom","Cicely"]) {
+  VAR_STYLE_EMPHASISE
+}
+
+/* Normal */
+apply (area: CONST_AREA_COX && name: ["Xeric's aid","Revitalisation","Mallignum root plank"]) {
+  VAR_STYLE_NORMAL
+}
+/* hide */
+apply (area: CONST_AREA_COX && name:["Lockpick","Fishing rod","Iron pickaxe","Iron axe","Butterfly net"]) {
+  VAR_STYLE_HIDE
+}
+/* END COX */
+
+/* START TOB */
+apply(area: CONST_AREA_TOB && name:["Dawnbringer"]) {
+  VAR_STYLE_EMPHASISE
+}
+/* END TOB */
+
+/* START TOA */
+/* MVP */
+apply(area: CONST_AREA_TOA && name:["Eldritch ashes","Big Banana","Scarab dung","Fang"]) {
+  VAR_STYLE_EMPHASISE
+  icon = Sprite(3222,0); /* gold star */
+}
+/* Books to hide */
+apply(area: CONST_AREA_TOA && name:["*capture","The wardens"]) {
+  VAR_STYLE_HIDE
+}
+/* END TOA */
+/* ------------------------------------------------------------------------------------------------------------------------------- */
+/* Constants */
+
+#define CONST_ACCOUNT_TYPE_MAIN 0
+#define CONST_ACCOUNT_TYPE_IRONMAN 1
+#define CONST_ACCOUNT_TYPE_ULTIMATE_IRONMAN 2
+#define CONST_ACCOUNT_TYPE_HARDCORE_IRONMAN 3
+#define CONST_ACCOUNT_TYPE_GROUP_IRONMAN 4
+#define CONST_ACCOUNT_TYPE_HARDCORE_GROUP_IRONMAN 5
+#define CONST_ACCOUNT_TYPE_UNRANKED_GROUP_IRONMAN 6
+
+/* Area is Bottom left to Top Right [ west, south, z0, east, north, z1 ] */
+/* https://mejrs.github.io/osrs */
+
+#define CONST_AREA_GIELINOR [ 1024, 2496, 0, 3968, 4160, 4 ]
+
+#define CONST_AREA_SPINDEL [1595, 11520, 2, 1672, 11588, 2]
+#define CONST_AREA_CALVARION [1871, 11530, 1, 1901, 11564, 1]
+#define CONST_AREA_ARTIO [1735, 11519, 0, 1783, 11568, 0]
+#define CONST_AREA_VENENATIS [3391, 10181, 2, 3457, 10241, 2]
+#define CONST_AREA_VETION [3283, 10189, 1, 3307, 10217, 1]
+#define CONST_AREA_CALLISTO [3335, 10305, 0, 3383, 10353, 0]
+
+#define CONST_AREA_COX [3200, 5120, 0, 3391, 5759, 2]
+
+#define CONST_AREA_COX_OLM [3211, 5703, 0, 3254, 5761, 0]
+#define CONST_AREA_COX_VASA [3263, 5279, 0, 3360, 5312, 0]
+#define CONST_AREA_COX_SHAMANS [3263, 5247, 0, 3362, 5279, 0]
+#define CONST_AREA_COX_MUTADILE [3263, 5309, 1, 3360, 5344, 1]
+#define CONST_AREA_COX_TEKTON [3263, 5278, 1, 3361, 5311, 1]
+#define CONST_AREA_COX_TIGHTROPE [3263, 5341, 1, 3361, 5375, 1]
+#define CONST_AREA_COX_ICE_DEMON [3263, 5341, 0, 3361, 5375, 0]
+#define CONST_AREA_COX_THIEVING [3263, 5374, 0, 3360, 5408, 0]
+
+#define CONST_AREA_TOB [3153, 4233, 0, 3322, 4479, 0]
+
+#define CONST_AREA_TOA [3515, 5126, 0, 3965, 5432, 0]
+
+#define CONST_AREA_GOD_WARS_DUNGEON [2816, 5184, 0, 2943, 5375, 3]
+#define CONST_AREA_COMMANDER_ZILYANA [2884, 5257, 0, 2908, 5276, 0]
+#define CONST_AREA_GENERAL_GRAARDOR [2863, 5350, 2, 2877, 5373, 2]
+#define CONST_AREA_KREEARRA [2820, 5295, 2, 2843, 5309, 2]
+#define CONST_AREA_KRIL_TSUTSAROTH [2917, 5317, 2, 2941, 5332, 2]
+#define CONST_AREA_NEX [2900, 5188, 0, 2943, 5218, 0]
+
+#define CONST_AREA_AMOXLIATL [1347, 4493, 0, 1388, 4530, 0]
+
+#define CONST_AREA_HUEYCOATL [1502, 3275, 0, 1521, 3294, 0]
+#define CONST_AREA_MUSPAH [2831, 4242, 0, 2862, 4275, 0]
+#define CONST_AREA_THE_WHISPERER [2631, 6337, 0, 2682, 6394, 0]
+#define CONST_AREA_VARDORVIS [1122, 3411, 0, 1137, 3426, 0]
+#define CONST_AREA_DUKE_SUCELLUS [3027, 6432, 0, 3052, 6460, 0]
+#define CONST_AREA_THE_LEVIATHAN [2068, 6360, 0, 2095, 6386, 0]
+
+#define CONST_AREA_YAMA [1485, 10063, 0, 1524, 10092, 0]
+
+#define CONST_AREA_ANCIENT_GUTHIXIAN_TEMPLE [4020, 4350, 0, 4163, 4484, 0]
+
+#define CONST_AREA_GAUNTLET [1856, 5632, 0, 1983, 5695, 3]
+
+#define CONST_AREA_LAST_MAN_STANDING_DESERT_ISLAND [3391, 5758, 0, 3521, 5889, 3]
+#define CONST_AREA_LAST_MAN_STANDING_WILD_VARROCK [3457, 6017, 0, 3646, 6205, 3]
+
+#define CONST_AREA_SLAYER_KOUREND_CATACOMBS [ 1590, 9980, 0, 1739, 10111, 0 ]
+#define CONST_AREA_SLAYER_WILDERNESS_SLAYER_CAVE [3323, 10044, 0, 3458, 10178, 0]
+#define CONST_AREA_SLAYER_HYDRAS [1291, 10221, 0, 1341, 10279, 0]
+#define CONST_AREA_SLAYER_SMOKE_DEVILS [2376, 9408, 0, 2432, 9472, 0]
+#define CONST_AREA_SLAYER_ARAXYTES [3650, 9793, 0, 3716, 9870, 0]
+#define CONST_AREA_SLAYER_DARK_BEASTS_MOURNER_TUNNELS [1979, 4629, 0, 2043, 4678, 0]
+#define CONST_AREA_SLAYER_DARK_BEASTS_IORWERTH_DUNGEON_1 [3151, 12415, 0, 3182, 12439, 0]
+#define CONST_AREA_SLAYER_DARK_BEASTS_IORWERTH_DUNGEON_2 [3200, 12381, 0, 3243, 12407, 0]
+#define CONST_AREA_SLAYER_CAVE_KRAKEN [2238, 9983, 0, 2304, 10022, 0]
+#define CONST_AREA_SLAYER_ABYSSAL_DEMONS_ABYSSAL_AREA [3007, 4865, 0, 3070, 4926, 0]
+#define CONST_AREA_SLAYER_ABYSSAL_DEMONS_CATACOMBS_CENTER [1667, 10049, 0, 1685, 10065, 0]
+#define CONST_AREA_SLAYER_ABYSSAL_DEMONS_CATACOMBS_NORTH [1667, 10083, 0, 1681, 10102, 0]
+#define CONST_AREA_SLAYER_ABYSSAL_DEMONS_SLAYER_TOWER_TOP [3404, 3555, 2, 3431, 3581, 2]
+#define CONST_AREA_SLAYER_ABYSSAL_DEMONS_SLAYER_TOWER_BASEMENT [3429, 9953, 3, 3449, 9977, 3]
+#define CONST_AREA_SLAYER_ABYSSAL_DEMONS_WILDERNESS_SLAYER_CAVE [3331, 10151, 0, 3353, 10174, 0]
+#define CONST_AREA_SLAYER_DRAKES [1297, 10224, 1, 1363, 10260, 1]
+#define CONST_AREA_SLAYER_NECHRYAEL_SLAYER_TOWER_TOP [3431, 3555, 2, 3453, 3580, 2]
+#define CONST_AREA_SLAYER_NECHRYAEL_SLAYER_TOWER_BASEMENT [3399, 9977, 3, 3429, 9954, 3]
+#define CONST_AREA_SLAYER_GREATER_NECHRYAEL_CATACOMBS [1689, 10087, 0, 1712, 10075, 0]
+#define CONST_AREA_SLAYER_GREATER_NECHRYAEL_IORWERTH_NORTH [3216, 12449, 0, 3241, 12469, 0]
+#define CONST_AREA_SLAYER_GREATER_NECHRYAEL_IORWERTH_SOUTH [3213, 12410, 0, 3233, 12432, 0]
+#define CONST_AREA_SLAYER_GREATER_NECHRYAEL_WILDERNESS_SLAYER_CAVE [3329, 10095, 0, 3345, 10120, 0]
+#define CONST_AREA_SLAYER_GARGOYLES [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_SKELETAL_WYVERNS [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_KURASKS [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_FOSSIL_ISLAND_WYVERNS [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_DUST_DEVILS [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_WYRMS [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_CAVE_HORRORS [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_ZYGOMITES [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_WARPED_CREATURES [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_TUROTHS [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_JELLIES [0000, 0000, 0, 0000, 0000, 0]
+#define CONST_AREA_SLAYER_BLOODVELDS [0000, 0000, 0, 0000, 0000, 0]
+
+#define CONST_AREA_PRIF_SPAWN [3238, 6066, 0, 3284, 6102, 0]
+#define CONST_AREA_FALADOR_SPAWN [2958, 3335, 0, 2983, 3355, 0]
+#define CONST_AREA_EDGEVILLE_NETTLES [3088, 3468, 0, 3092, 3470, 0]
+#define CONST_AREA_EDGEVILLE_MONASTERY_SECOND_FLOOR [3042, 3480, 1, 3062, 3501, 1]
+#define CONST_AREA_ARDY_MARKET_CHEST [2672, 3305, 0, 2678, 3312, 0]
+#define CONST_AREA_COLO_LOBBY [1794, 9479, 0, 1856, 9538, 0]
+#define CONST_AREA_LUMBRIDGE_BASEMENT_CAVE_EXIT [3206, 9600, 0, 3237, 9628, 0]
