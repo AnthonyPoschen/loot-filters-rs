@@ -1,4 +1,4 @@
-meta { name = "Zanven Custom"; description = "Minimal filtering, ironman friendly. Notify on drops"; }
+meta { name = "Zanven"; description = "Minimal filtering, ironman friendly. Notify on drops"; }
 
 /* https://github.com/riktenx/loot-filters/blob/userguide/filter-lang.md */
 
@@ -9,7 +9,7 @@ label: Default Style
 exampleItem: Santa hat
 exampleItemId: 1050
 */
-#define VAR_STYLE_HIDE menuSort = -10; hideOverlay=true;
+#define VAR_STYLE_HIDE menuSort=-100; hideOverlay=true;
 #define VAR_STYLE_GLOBAL_DEFAULT textColor = "#B3B3B3";textAccentColor = "#363636";showDespawn = true;fontType = 1;textAccent = 1;menuSort = -1;
 #define VAR_STYLE_NORMAL textColor = "#FFFFFF";textAccentColor = "#000000";showDespawn = true;fontType = 1;menuSort = 1;
 #define VAR_STYLE_EMPHASISE textColor = "#FFFFFF";textAccentColor = "#000000";showDespawn = true;fontType = 2;menuSort = 2;
@@ -22,6 +22,12 @@ rule ( ownership:2 ) {
   VAR_STYLE_HIDE
 }
 
+/* Hide these things as we never want to see them, they ruin our click priority */
+/* These items specifically can't be picked up */
+rule(name:["Bones"]) {
+	VAR_STYLE_HIDE
+	hidden=true;
+}
 
 /*@ define:module:item_tiers
 ---
@@ -103,7 +109,7 @@ type: stringlist
 label: Manually add items to tier 3
 group: Tier 3
 */
-#define VAR_VALUES_TIER_3_SHOW ["Forgotten lockbox","Noxious pommel","Noxious point","Noxious blade","Hydra's eye","Hydra's fang","Hydra's heart","Unsired","Bludgeon claw","Bludgeon spine","Bludgeon axon","Dark totem","Slepey tablet","Parasitic egg","Mystic vigour prayer scroll","Deadeye prayer scroll","Kq head (tattered)"]
+#define VAR_VALUES_TIER_3_SHOW ["Forgotten lockbox","Noxious pommel","Noxious point","Noxious blade","Hydra's eye","Hydra's fang","Hydra's heart","Unsired","Bludgeon claw","Bludgeon spine","Bludgeon axon","Dark totem","Slepey tablet","Parasitic egg","Mystic vigour prayer scroll","Deadeye prayer scroll","Kq head (tattered)","Zombie pirate key","Ecumenical key"]
 /*@ define:input:item_tiers
 type: style
 label: Tier 3 custom style
@@ -131,7 +137,7 @@ type: stringlist
 label: Manually add items to tier 4
 group: Tier 4
 */
-#define VAR_VALUES_TIER_4_SHOW ["Venator vestige","Leviathan's lure","Bellator vestige","Siren's staff","Ultor vestige","Executioner's axe head","Magus vestige","Eye of the duke","Araxyte fang","Tanzanite mutagen","Magma mutagen","Earth Warrior champion scroll","Ghoul champion scroll","Giant champion scroll","Goblin champion scroll","Hobgoblin champion scroll","Imp champion scroll","Jogre champion scroll","Lesser Demon champion scroll","Skeleton champion scroll","Zombie champion scroll","Mokhaiotl cloth","Eye of ayak","Avernic treads"]
+#define VAR_VALUES_TIER_4_SHOW ["Venator vestige","Leviathan's lure","Bellator vestige","Siren's staff","Ultor vestige","Executioner's axe head","Magus vestige","Eye of the duke","Araxyte fang","Tanzanite mutagen","Magma mutagen","Earth Warrior champion scroll","Ghoul champion scroll","Giant champion scroll","Goblin champion scroll","Hobgoblin champion scroll","Imp champion scroll","Jogre champion scroll","Lesser Demon champion scroll","Skeleton champion scroll","Zombie champion scroll","Mokhaiotl cloth","Eye of ayak","Avernic treads","Teleport anchoring scroll"]
 
 /*@ define:input:item_tiers
 type: style
@@ -227,7 +233,7 @@ apply ( havalue:>=VAR_HA_VALUE) {
 }
 
 /* Show more emphasis for these things */
-apply (name:["Grimy*","*seed","Soul Rune","Blood Rune","Wrath Rune","Dragon bones","Bird nest","Broken antler","Alchemist's signet"]) {
+apply (name:["Grimy*","*seed","Soul Rune","Blood Rune","Wrath Rune","Frost dragon bones","Dragon bones","Bird nest","Broken antler","Alchemist's signet"]) {
   VAR_STYLE_NORMAL
 }
 
